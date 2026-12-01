@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인 도구실 · 강서중학교</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="개인용 도구 모음">
+<meta name="theme-color" content="#16232B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="개인 도구실">
+<meta property="og:description" content="개인용 도구 모음">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2316232B'/><rect x='5' y='5' width='10' height='10' fill='%231F8A76'/><rect x='17' y='5' width='10' height='10' fill='%232C6EA8'/><rect x='5' y='17' width='10' height='10' fill='%23C8447A'/><rect x='17' y='17' width='10' height='10' fill='%23D9822B'/></svg>">
+<style>
+  /* 강원교육서체 — 강원도교육청 X 헤움디자인 */
+  @font-face{
+    font-family:"GangwonEduModu"; font-weight:300; font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduModu/GangwonEduModu-Light.woff2") format("woff2"),
+        url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduModu/GangwonEduModu-Light.woff") format("woff");
+  }
+  @font-face{
+    font-family:"GangwonEduModu"; font-weight:700; font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduModu/GangwonEduModu-Bold.woff2") format("woff2"),
+        url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduModu/GangwonEduModu-Bold.woff") format("woff");
+  }
+  @font-face{
+    font-family:"GangwonEduPower"; font-weight:400; font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduPower/GangwonEduPower.woff2") format("woff2"),
+        url("https://cdn.jsdelivr.net/gh/fonts-archive/GangwonEduPower/GangwonEduPower.woff") format("woff");
+  }
+  @font-face{
+    font-family:"GangwonEduSaeeum"; font-weight:400; font-display:swap;
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/GangwonEduSaeeum_OTFMediumA.woff") format("woff");
+  }
+
+  :root{
+    --ink:        #16232B;
+    --ink-soft:   #1E313C;
+    --paper:      #F4F6F3;
+    --paper-dim:  #C9D3D6;
+
+    /* 분류색 — 지시약 색에서 가져옴 */
+    --c-teal:    #1F8A76;  /* 과학·실험 */
+    --c-blue:    #2C6EA8;  /* 정보·AI */
+    --c-magenta: #C8447A;  /* 평가·과제 */
+    --c-amber:   #D9822B;  /* 안내·기타 */
+    --c-violet:  #7A5FA8;  /* 업무·행정 */
+
+    /* 카드 배경용 — 흰 글씨가 읽히도록 어둡게 조정한 같은 계열 */
+    --f-teal:    #146B5C;
+    --f-blue:    #21578A;
+    --f-magenta: #A33461;
+    --f-amber:   #8E5015;
+    --f-violet:  #5C4585;
+
+    --serif:   "GangwonEduModu", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+    --display: "GangwonEduPower", "GangwonEduModu", "Malgun Gothic", sans-serif;
+    --sans:    "GangwonEduSaeeum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono:    "GangwonEduSaeeum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+
+  /* ── 머리말 ───────────────────────────── */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.22em;
+    color:var(--c-teal);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(2.1rem,6vw,3.4rem);
+    line-height:1.1;
+    margin:0 0 12px;
+    letter-spacing:-.01em;
+  }
+  .lede{
+    max-width:44ch;
+    margin:0;
+    color:var(--paper-dim);
+    font-size:.98rem;
+  }
+
+  .rule{
+    height:1px;
+    background:linear-gradient(90deg,var(--c-teal),var(--c-blue),var(--c-magenta),var(--c-amber));
+    opacity:.5;
+    margin:36px 0 22px;
+  }
+
+  /* ── 도구 막대: 검색 + 분류 ─────────────── */
+  .controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 22px;
+    align-items:flex-end;
+    justify-content:space-between;
+    margin-bottom:26px;
+  }
+  .search{display:flex;flex-direction:column;gap:6px;min-width:220px;flex:1 1 240px}
+  .search label{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--paper-dim)}
+  .search input{
+    background:transparent;
+    border:0;
+    border-bottom:1px solid rgba(244,246,243,.28);
+    color:var(--paper);
+    font-family:var(--mono);
+    font-size:.95rem;
+    padding:6px 2px;
+    width:100%;
+  }
+  .search input::placeholder{color:rgba(201,211,214,.45)}
+  .search input:focus{outline:none;border-bottom-color:var(--c-teal)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:transparent;
+    border:1px solid rgba(244,246,243,.2);
+    border-radius:2px;
+    color:var(--paper-dim);
+    font-family:var(--mono);
+    font-size:.72rem;
+    padding:6px 11px;
+    cursor:pointer;
+  }
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+  .chip[aria-pressed="true"]{color:var(--paper);border-color:currentColor;background:rgba(244,246,243,.06)}
+  .chip:focus-visible{outline:2px solid var(--c-teal);outline-offset:2px}
+
+  /* ── 타일 격자 ──────────────────────────── */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+    gap:10px;
+    list-style:none;padding:0;margin:0;
+  }
+  .tile{position:relative}
+  .tile a{
+    display:flex;flex-direction:column;
+    height:100%;min-height:168px;
+    background:var(--fill);
+    color:#fff;
+    text-decoration:none;
+    padding:12px 12px 14px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .tile a:hover,.tile a:focus-visible{
+    transform:translateY(-3px);
+    box-shadow:inset 0 0 0 999px rgba(255,255,255,.1), 0 10px 24px rgba(0,0,0,.4);
+    outline:none;
+  }
+  .tile a:focus-visible{box-shadow:inset 0 0 0 999px rgba(255,255,255,.1), 0 0 0 2px var(--paper), 0 10px 24px rgba(0,0,0,.4)}
+  .meta{display:flex;justify-content:flex-start;align-items:center;font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+  .cat{
+    margin-top:auto;padding-top:10px;
+    font-family:var(--mono);font-size:.64rem;
+    letter-spacing:.08em;
+    color:rgba(255,255,255,.78);
+  }
+  .symbol{
+    font-family:var(--display);
+    font-size:2.05rem;
+    line-height:1.05;
+    margin:14px 0 8px;
+    color:#fff;
+  }
+  .name{font-size:.82rem;font-weight:700;margin:0}
+  .desc{font-size:.7rem;color:rgba(255,255,255,.8);margin:3px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  /* 링크가 아직 없는 자리 */
+  .tile.empty a{
+    background:transparent;
+    color:var(--paper-dim);
+    border:1px dashed var(--tone);
+    cursor:default;
+  }
+  .tile.empty a:hover{transform:none;box-shadow:none}
+  .tile.empty .symbol,.tile.empty .name{color:var(--paper-dim)}
+  .tile.empty .desc{color:rgba(201,211,214,.6)}
+
+  .copy{
+    position:absolute;top:8px;right:8px;
+    background:rgba(255,255,255,.18);
+    border:0;border-radius:2px;
+    font-family:var(--mono);font-size:.6rem;
+    color:#fff;
+    padding:3px 6px;
+    cursor:pointer;
+    opacity:0;transition:opacity .15s;
+  }
+  .tile:hover .copy,.copy:focus-visible{opacity:1}
+  .copy:focus-visible{outline:2px solid var(--paper)}
+
+  .none{
+    font-family:var(--mono);font-size:.85rem;color:var(--paper-dim);
+    padding:34px 0;
+  }
+
+  .manual{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(10,18,23,.84);
+    display:flex;align-items:center;justify-content:center;padding:24px;
+  }
+  .manual .box{background:var(--paper);color:var(--ink);width:100%;max-width:420px;padding:20px}
+  .manual p{margin:0 0 12px;font-size:.86rem;line-height:1.5}
+  .manual input{
+    width:100%;padding:8px;
+    font-family:var(--mono);font-size:.76rem;
+    border:1px solid #C9D3D6;background:#fff;color:var(--ink);
+  }
+  .manual button{
+    margin-top:14px;border:0;cursor:pointer;
+    background:var(--ink);color:var(--paper);
+    font-family:var(--mono);font-size:.72rem;padding:8px 14px;
+  }
+
+  /* 카드 추가 칸 — 주소 뒤에 #add 를 붙였을 때만 보인다 */
+  .admin{
+    margin-top:46px;padding-top:26px;
+    border-top:1px solid rgba(244,246,243,.16);
+  }
+  .admin h2{
+    font-family:var(--serif);font-size:1.5rem;font-weight:700;margin:0 0 6px;
+  }
+  .admin-note{margin:0 0 20px;color:var(--paper-dim);font-size:.82rem;max-width:52ch}
+  .admin-note code{font-family:var(--mono);color:var(--c-teal)}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+  .fields label{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--paper-dim)}
+  .fields .wide{grid-column:1/-1}
+  .fields input,.fields select{
+    background:rgba(244,246,243,.06);
+    border:1px solid rgba(244,246,243,.22);
+    color:var(--paper);
+    font-family:var(--sans);font-size:.9rem;
+    padding:8px 9px;width:100%;
+  }
+  .fields input:focus,.fields select:focus{outline:none;border-color:var(--c-teal)}
+  .fields select option{background:var(--ink-soft);color:var(--paper)}
+  .admin-out{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:start}
+  .admin-out textarea{
+    width:100%;background:rgba(244,246,243,.06);
+    border:1px solid rgba(244,246,243,.22);
+    color:var(--paper);font-family:var(--mono);font-size:.72rem;line-height:1.6;
+    padding:10px;resize:vertical;
+  }
+  .admin-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .admin-actions button,.admin-actions a{
+    font-family:var(--mono);font-size:.72rem;
+    padding:9px 14px;border:0;cursor:pointer;text-decoration:none;
+    background:var(--paper);color:var(--ink);
+  }
+  .admin-actions a{background:transparent;color:var(--paper);border:1px solid rgba(244,246,243,.3)}
+  @media (max-width:560px){ .admin-out{grid-template-columns:1fr} }
+
+  footer{
+    margin-top:52px;padding-top:18px;
+    border-top:1px solid rgba(244,246,243,.14);
+    font-family:var(--mono);font-size:.68rem;color:rgba(201,211,214,.7);
+    display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;
+  }
+
+  #admin-toggle{
+    background:transparent;border:1px solid rgba(244,246,243,.28);
+    color:var(--paper-dim);font-family:var(--mono);font-size:.68rem;
+    padding:5px 11px;cursor:pointer;
+  }
+  #admin-toggle:hover,#admin-toggle:focus-visible{color:var(--paper);border-color:var(--c-teal);outline:none}
+
+  @media (max-width:520px){
+    .wrap{padding:40px 18px 56px}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:8px}
+    .tile a{min-height:150px}
+    .symbol{font-size:1.7rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important}
+  }
+  .tile{animation:up .4s ease both}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">강서중학교 · 개인용</p>
+  <h1>개인 도구실</h1>
+  <p class="lede">수업 도구실에 표시하지 않는(표시 N) 도구만 따로 모았습니다. <a href="./" style="color:inherit">수업 도구실로 가기</a></p>
+
+  <div class="rule"></div>
+
+  <div class="controls">
+    <div class="search">
+      <label for="q">찾기</label>
+      <input id="q" type="search" placeholder="이름이나 내용으로 찾기" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="분류 고르기"></div>
+  </div>
+
+  <ul class="grid" id="grid"></ul>
+  <p class="none" id="none" hidden>찾는 도구가 없습니다. 다른 낱말로 찾아보세요.</p>
+
+  <section class="admin" id="admin" hidden>
+    <h2>카드 추가</h2>
+    <p class="admin-note">채우면 시트에 붙여넣을 한 줄이 만들어집니다. 복사한 뒤 시트의 빈 줄을 선택하고 붙여넣으면 칸이 알아서 나뉩니다. 이 칸은 주소 끝에 <code>#add</code>를 붙였을 때만 보이므로 학생 화면에는 나타나지 않습니다.</p>
+
+    <div class="fields">
+      <label>이름<input id="f-name" type="text" placeholder="예: 분자 구조 뷰어"></label>
+      <label>기호<input id="f-symbol" type="text" maxlength="3" placeholder="이름에서 자동"></label>
+      <label>분류
+        <select id="f-cat"></select>
+      </label>
+      <label class="wide">설명<input id="f-desc" type="text" placeholder="한 줄 설명"></label>
+      <label class="wide">주소<input id="f-url" type="url" placeholder="https://"></label>
+    </div>
+
+    <div class="admin-out">
+      <ul class="grid" id="f-preview" style="grid-template-columns:1fr"></ul>
+      <div>
+        <textarea id="f-code" rows="4" readonly></textarea>
+        <div class="admin-actions">
+          <button type="button" id="f-copy">시트 한 줄 복사</button>
+          <a id="f-sheet" href="#" target="_blank" rel="noopener">시트 열기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span id="count"></span>
+    <button type="button" id="admin-toggle">＋ 카드 추가</button>
+    <span>강원특별자치도 춘천시 강서중학교</span>
+  </footer>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ▼ 이 부분만 고치면 됩니다.
+   symbol : 타일에 크게 보일 1~3글자 (원소 기호처럼)
+   name   : 도구 이름
+   desc   : 한 줄 설명
+   cat    : science | info | task | etc
+   url    : 공유 링크 (비워 두면 '링크 넣기' 상태로 보임)
+   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   ▼ 구글 시트 연결 — 배포 후 아래 두 줄만 채우면 됩니다.
+   SHEET_API  : 앱스스크립트 웹앱 주소 (.../exec)
+   SHEET_EDIT : 시트 편집 화면 주소 (카드 추가 칸의 '시트 열기' 버튼)
+   비워 두면 아래 TOOLS 목록을 그대로 씁니다.
+   ═══════════════════════════════════════════════════════════ */
+const SHEET_API  = "";  /* 개인 도구실은 아래 목록을 그대로 씁니다 (시트 API는 표시 Y만 내려줌) */
+const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/1aTAr2jlqiVc4_VndwfatCPGZwce7lN1UW4YiOJZ-sW4/edit";
+
+const CATS = {
+  science:{ label:"과학·실험", tone:"var(--c-teal)",    fill:"var(--f-teal)"    },
+  info:   { label:"정보·AI",   tone:"var(--c-blue)",    fill:"var(--f-blue)"    },
+  task:   { label:"평가·과제", tone:"var(--c-magenta)", fill:"var(--f-magenta)" },
+  etc:    { label:"안내·기타", tone:"var(--c-amber)",   fill:"var(--f-amber)"   },
+  work:   { label:"업무·행정", tone:"var(--c-violet)",  fill:"var(--f-violet)"  }
+};
+
+let TOOLS = [
+  {
+    "symbol": "이번주",
+    "name": "이번 주",
+    "desc": "한눈에 보는",
+    "cat": "work",
+    "url": "https://script.google.com/macros/s/AKfycby0bjz31K081wXZGCT9yjqkAnSiWcDpf9OElYqdhorTnfV3WLZHI2gFLBFn0OtDm1Ss/exec"
+  },
+  {
+    "symbol": "유전법칙",
+    "name": "유전",
+    "desc": "",
+    "cat": "science",
+    "url": "https://gangseo-wandu.netlify.app/"
+  },
+  {
+    "symbol": "S+M",
+    "name": "S+M",
+    "desc": "",
+    "cat": "work",
+    "url": "https://mswp96-del.github.io/morning-brief/"
+  },
+  {
+    "symbol": "호흡",
+    "name": "호흡",
+    "desc": "",
+    "cat": "science",
+    "url": "https://mswp96-del.github.io/science-3d1/"
+  },
+  {
+    "symbol": "이번달",
+    "name": "이번달",
+    "desc": "",
+    "cat": "work",
+    "url": "https://mswp96-del.github.io/morning-brief/calendar/"
+  },
+  {
+    "symbol": "양분",
+    "name": "양분",
+    "desc": "양분의 이용과 저장",
+    "cat": "science",
+    "url": "https://script.google.com/macros/s/AKfycbzPZEMkObrhTxFV0HJEtguKt36VoIJfYBe1NgJpzyrEJ5fbgvGTYx2NGMQbHoHQXstg/exec"
+  },
+  {
+    "symbol": "일기",
+    "name": "일기",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://script.google.com/macros/s/AKfycbwwGS9e55z-gpbQ7ZXF5V2n2yP-UmI_eqvBTKrCiNO6dKoP_4EY_4--u3X4ey9bca3aJQ/exec"
+  },
+  {
+    "symbol": "영양소",
+    "name": "영양소",
+    "desc": "",
+    "cat": "science",
+    "url": "https://script.google.com/macros/s/AKfycbyYp_G4NVJVxOW7NmfKPVkirGEBa-hWq26DTQ9Rd7pLehFcqgO9UZP4NjifVt0iTbY/exec"
+  },
+  {
+    "symbol": "건강",
+    "name": "건강",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://script.google.com/macros/s/AKfycbxpNuXdn0S20gjo4LXieuC0wXhtj7ikEhg-JUJyAPm0nj5u5KvrqZjTplYze49qg9Ei/exec"
+  },
+  {
+    "symbol": "AI독서\n나의 책장",
+    "name": "AI독서 나의 책장",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://www.genspark.ai/agentbase/s/1wRi94xy9jDPVXlw_qS4QNuF30xJppzH"
+  },
+  {
+    "symbol": "과학노트\n교사용",
+    "name": "과세특",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://docs.google.com/spreadsheets/d/1HTXy72UAwH1AMOwbIylR2zbwubthOf1i215Z-52lHTo/edit"
+  },
+  {
+    "symbol": "AI문해력 노트",
+    "name": "교사용",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://docs.google.com/spreadsheets/d/1AThtYxxoHPIf04-kDFS10spqdDwrZmUrODwvnSCMdBc/edit"
+  },
+  {
+    "symbol": "아침",
+    "name": "아침브리핑",
+    "desc": "",
+    "cat": "etc",
+    "url": "https://mswp96-del.github.io/morning-brief/"
+  }
+];
+/* ═══════════════════════════════════════════════════════════ */
+
+/* 링크 복사 — 3단계로 시도한다.
+   1) 클립보드 API  2) 예비 execCommand  3) 직접 복사 창 */
+async function copyLink(url, btn, label){
+  label = label || '링크 복사';
+  const flash = msg => {
+    btn.textContent = msg;
+    setTimeout(()=>{ btn.textContent = label; }, 1600);
+  };
+
+  if(navigator.clipboard && window.isSecureContext){
+    try{ await navigator.clipboard.writeText(url); return flash('복사했습니다'); }
+    catch{ /* 다음 방법으로 */ }
+  }
+
+  const ta = document.createElement('textarea');
+  ta.value = url;
+  ta.setAttribute('readonly','');
+  ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, url.length);
+  let ok = false;
+  try{ ok = document.execCommand('copy'); }catch{}
+  document.body.removeChild(ta);
+  if(ok) return flash('복사했습니다');
+
+  showManualCopy(url);
+}
+
+function showManualCopy(url){
+  const layer = document.createElement('div');
+  layer.className = 'manual';
+  layer.innerHTML = `
+    <div class="box">
+      <p>이 창에서는 자동 복사가 막혀 있습니다. 아래 내용을 직접 복사하세요.</p>
+      <textarea rows="4" readonly></textarea>
+      <button type="button">닫기</button>
+    </div>`;
+  document.body.appendChild(layer);
+
+  const input = layer.querySelector('textarea');
+  input.value = url;
+  input.style.cssText = 'width:100%;font-family:var(--mono);font-size:.74rem;padding:8px;border:1px solid #C9D3D6';
+  input.focus();
+  input.select();
+
+  const close = () => {
+    layer.remove();
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = e => { if(e.key === 'Escape') close(); };
+
+  layer.querySelector('button').addEventListener('click', close);
+  layer.addEventListener('click', e => { if(e.target === layer) close(); });
+  document.addEventListener('keydown', onKey);
+}
+
+const grid = document.getElementById('grid');
+const none = document.getElementById('none');
+const q = document.getElementById('q');
+const chipBox = document.getElementById('chips');
+const countEl = document.getElementById('count');
+let active = null;
+
+Object.entries(CATS).forEach(([key,c])=>{
+  const b = document.createElement('button');
+  b.className='chip'; b.type='button';
+  b.style.color=c.tone;
+  b.setAttribute('aria-pressed','false');
+  b.innerHTML = `<span class="dot"></span>${c.label}`;
+  b.addEventListener('click',()=>{
+    active = active===key ? null : key;
+    [...chipBox.children].forEach((el,i)=>
+      el.setAttribute('aria-pressed', Object.keys(CATS)[i]===active));
+    render();
+  });
+  chipBox.appendChild(b);
+});
+
+function render(){
+  const term = q.value.trim().toLowerCase();
+  const shown = TOOLS.filter((t,i)=>{
+    if(active && t.cat!==active) return false;
+    if(!term) return true;
+    return (t.name+t.desc+t.symbol).toLowerCase().includes(term);
+  });
+
+  grid.innerHTML='';
+  shown.forEach((t,i)=>{
+    const cat = CATS[t.cat] || CATS.etc;
+    const no = String(TOOLS.indexOf(t)+1).padStart(2,'0');
+    const li = document.createElement('li');
+    li.className = 'tile' + (t.url ? '' : ' empty');
+    li.style.setProperty('--tone',cat.tone);
+    li.style.setProperty('--fill',cat.fill || cat.tone);
+    li.style.animationDelay = (i*35)+'ms';
+    li.innerHTML = `
+      <a ${t.url?`href="${t.url}" target="_blank" rel="noopener"`:'aria-disabled="true"'}>
+        <span class="meta"><span>${no}</span></span>
+        <span class="symbol">${t.symbol}</span>
+        <p class="name">${t.name}</p>
+        <p class="desc">${t.url ? t.desc : '링크 넣기'}</p>
+        <span class="cat">${cat.label}</span>
+      </a>
+      ${t.url?'<button class="copy" type="button">링크 복사</button>':''}`;
+    if(t.url){
+      li.querySelector('.copy').addEventListener('click',e=>{
+        e.preventDefault();
+        e.stopPropagation();
+        copyLink(t.url, e.currentTarget);
+      });
+    }
+    grid.appendChild(li);
+  });
+
+  none.hidden = shown.length>0;
+  const ready = TOOLS.filter(t=>t.url).length;
+  countEl.textContent = `도구 ${TOOLS.length}개 · 링크 연결 ${ready}개`;
+}
+
+q.addEventListener('input',render);
+render();
+
+/* ── 구글 시트에서 목록 불러오기 ──────────────
+   JSONP로 받아 온다. 실패하면 위 TOOLS 목록이 그대로 남으므로
+   시트가 잠기거나 스크립트가 멈춰도 페이지는 비지 않는다. */
+const LABEL_TO_KEY = {};
+Object.entries(CATS).forEach(([k,c]) => { LABEL_TO_KEY[c.label] = k; });
+
+function normalizeCat(v){
+  const s = String(v||'').trim();
+  if(CATS[s]) return s;
+  if(LABEL_TO_KEY[s]) return LABEL_TO_KEY[s];
+  return 'etc';
+}
+
+function loadFromSheet(){
+  if(!SHEET_API) return;
+
+  const cbName = '__tools_' + Date.now();
+  const tag = document.createElement('script');
+  let done = false;
+
+  const cleanup = () => { delete window[cbName]; tag.remove(); };
+
+  window[cbName] = list => {
+    done = true;
+    if(Array.isArray(list) && list.length){
+      TOOLS = list
+        .filter(t => t && t.url && t.name)
+        .map(t => ({
+          symbol: (t.symbol||'').trim() || (t.name||'').replace(/\s/g,'').slice(0,2),
+          name:   String(t.name).trim(),
+          desc:   String(t.desc||'').trim(),
+          cat:    normalizeCat(t.cat),
+          url:    String(t.url).trim()
+        }));
+      render();
+    }
+    cleanup();
+  };
+
+  tag.src = SHEET_API + (SHEET_API.includes('?') ? '&' : '?') + 'callback=' + cbName;
+  tag.onerror = cleanup;
+  document.head.appendChild(tag);
+
+  setTimeout(()=>{ if(!done) cleanup(); }, 8000);
+}
+loadFromSheet();
+
+/* ── 카드 추가 칸 ───────────────────────── */
+const admin = document.getElementById('admin');
+const F = {
+  name:   document.getElementById('f-name'),
+  symbol: document.getElementById('f-symbol'),
+  desc:   document.getElementById('f-desc'),
+  cat:    document.getElementById('f-cat'),
+  url:    document.getElementById('f-url'),
+  code:   document.getElementById('f-code'),
+  copy:   document.getElementById('f-copy'),
+  preview:document.getElementById('f-preview')
+};
+
+Object.entries(CATS).forEach(([key,c])=>{
+  const o = document.createElement('option');
+  o.value = key; o.textContent = c.label;
+  F.cat.appendChild(o);
+});
+
+const esc = s => String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
+const autoSymbol = name => (name||'').replace(/\s/g,'').slice(0,2) || '새';
+
+function buildCard(){
+  const name = F.name.value.trim() || '도구 이름';
+  const sym  = F.symbol.value.trim() || autoSymbol(F.name.value.trim());
+  const desc = F.desc.value.trim();
+  const cat  = F.cat.value;
+  const url  = F.url.value.trim();
+  const c    = CATS[cat];
+
+  F.code.value = [sym, name, desc, c.label, url, 'Y'].join('\t');
+
+  F.preview.innerHTML = `
+    <li class="tile" style="--tone:${c.tone};--fill:${c.fill}">
+      <a href="#" onclick="return false">
+        <span class="meta"><span>새 카드</span></span>
+        <span class="symbol">${sym}</span>
+        <p class="name">${name}</p>
+        <p class="desc">${desc || '설명'}</p>
+        <span class="cat">${c.label}</span>
+      </a>
+    </li>`;
+}
+
+['name','symbol','desc','url'].forEach(k => F[k].addEventListener('input', buildCard));
+F.cat.addEventListener('change', buildCard);
+F.copy.addEventListener('click', e => copyLink(F.code.value, e.currentTarget, '시트 한 줄 복사'));
+
+const sheetBtn = document.getElementById('f-sheet');
+if(SHEET_EDIT){ sheetBtn.href = SHEET_EDIT; }
+else{ sheetBtn.textContent = '시트 주소 미설정'; sheetBtn.removeAttribute('target'); }
+
+function toggleAdmin(){
+  admin.hidden = location.hash !== '#add';
+  const btn = document.getElementById('admin-toggle');
+  if(btn) btn.textContent = admin.hidden ? '＋ 카드 추가' : '× 닫기';
+  if(!admin.hidden) buildCard();
+}
+window.addEventListener('hashchange', toggleAdmin);
+
+document.getElementById('admin-toggle').addEventListener('click', () => {
+  if(admin.hidden){
+    location.hash = '#add';
+    setTimeout(()=>admin.scrollIntoView({behavior:'smooth', block:'start'}), 60);
+  }else{
+    history.replaceState(null, '', location.pathname + location.search);
+    toggleAdmin();
+  }
+});
+
+toggleAdmin();
+</script>
+</body>
+</html>
