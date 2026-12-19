@@ -297,7 +297,7 @@
 
   <p class="eyebrow">강서중학교 · 개인용</p>
   <h1>개인 도구실</h1>
-  <p class="lede">수업 도구실에 표시하지 않는(표시 N) 도구만 따로 모았습니다. <a href="./" style="color:inherit">수업 도구실로 가기</a></p>
+  <p class="lede">개인 도구실 전용 시트에서 불러온 도구입니다. <a href="./" style="color:inherit">수업 도구실로 가기</a></p>
 
   <div class="rule"></div>
 
@@ -360,8 +360,9 @@
    SHEET_EDIT : 시트 편집 화면 주소 (카드 추가 칸의 '시트 열기' 버튼)
    비워 두면 아래 TOOLS 목록을 그대로 씁니다.
    ═══════════════════════════════════════════════════════════ */
-const SHEET_API  = "";  /* 개인 도구실은 아래 목록을 그대로 씁니다 (시트 API는 표시 Y만 내려줌) */
-const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/1aTAr2jlqiVc4_VndwfatCPGZwce7lN1UW4YiOJZ-sW4/edit";
+/* 개인 도구실 전용 시트(개인 도구실 목록)의 앱스스크립트 웹앱 주소. 비어 있으면 아래 목록을 씁니다. */
+const SHEET_API  = "";
+const SHEET_EDIT = "https://docs.google.com/spreadsheets/d/1jTaD23i_BDa84MFiOcgFgmXZELA2xZgxRipeD4bu-kY/edit";
 
 const CATS = {
   science:{ label:"과학·실험", tone:"var(--c-teal)",    fill:"var(--f-teal)"    },
